@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Replacer — Key Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d10;
+      color: #eeeef0;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container { max-width: 700px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1c1c21, #26262d);
+      border: 1px solid #3a3a45;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      background: #7c6aff;
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px;
+    }
+    .header h1 { font-size: 20px; font-weight: 700; }
+    .header p  { font-size: 12px; color: #9898a8; margin-top: 4px; }
+    .badge {
+      margin-left: auto;
+      background: #32323b;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #9898a8;
+      font-weight: 600;
+    }
+    .card {
+      background: #1c1c21;
+      border: 1px solid #3a3a45;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 13px; color: #55555f; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .key-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px;
+      background: #26262d;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .key-code {
+      font-family: monospace; font-size: 13px; font-weight: 700;
+      color: #7c6aff; flex: 1;
+    }
+    .key-user { font-size: 11px; color: #9898a8; }
+    .key-expires { font-size: 10px; color: #55555f; }
+    .badge-valid   { background: #1a3a2a; color: #34d374; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+    .badge-expired { background: #3a1a1a; color: #ff4d6a; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+    .test-section input {
+      width: 100%; padding: 10px 14px;
+      background: #26262d; border: 1px solid #3a3a45;
+      border-radius: 8px; color: #eeeef0; font-size: 13px;
+      font-family: monospace; outline: none; margin-bottom: 10px;
+    }
+    .test-section input:focus { border-color: #7c6aff; }
+    .test-btn {
+      background: #7c6aff; color: #fff; border: none;
+      padding: 10px 20px; border-radius: 8px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .test-btn:hover { background: #5e4fd4; }
+    .result {
+      margin-top: 12px; padding: 12px 14px;
+      border-radius: 8px; font-size: 13px;
+      display: none;
+    }
+    .result.valid   { background: #1a3a2a; color: #34d374; display: block; }
+    .result.invalid { background: #3a1a1a; color: #ff4d6a; display: block; }
+    .api-url {
+      font-family: monospace; font-size: 12px;
+      background: #26262d; padding: 10px 14px;
+      border-radius: 8px; color: #7c6aff;
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: #32323b; color: #9898a8; border: none;
+      padding: 6px 12px; border-radius: 6px;
+      font-size: 11px; cursor: pointer; margin-top: 8px;
+    }
+    .copy-btn:hover { background: #3a3a45; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">MR</div>
+    <div>
+      <h1>Model Replacer</h1>
+      <p>Key Management Dashboard</p>
+    </div>
+    <div class="badge">v3.2</div>
+  </div>
+
+  <!-- API URL -->
+  <div class="card">
+    <h2>API Endpoint</h2>
+    <div class="api-url" id="apiUrl">https://YOUR-PROJECT.vercel.app/api/validate</div>
+    <button class="copy-btn" onclick="copyUrl()">📋 Copy URL</button>
+  </div>
+
+  <!-- Key List -->
+  <div class="card">
+    <h2>Active Keys</h2>
+    <div class="key-row">
+      <span class="key-code">NEXARA-2025-ALPHA</span>
+      <span class="key-user">Admin</span>
+      <span class="key-expires">No expiry</span>
+      <span class="badge-valid">VALID</span>
+    </div>
+    <div class="key-row">
+      <span class="key-code">PRIME-STUDIO-001</span>
+      <span class="key-user">Member1</span>
+      <span class="key-expires">Exp: 2025-12-31</span>
+      <span class="badge-valid">VALID</span>
+    </div>
+    <div class="key-row">
+      <span class="key-code">MR-VIP-ACCESS</span>
+      <span class="key-user">VIP User</span>
+      <span class="key-expires">No expiry</span>
+      <span class="badge-valid">VALID</span>
+    </div>
+    <p style="font-size:11px;color:#55555f;margin-top:12px;">
+      Edit key di file <code style="color:#7c6aff">api/validate.js</code> lalu deploy ulang.
+    </p>
+  </div>
+
+  <!-- Test Key -->
+  <div class="card test-section">
+    <h2>Test Key</h2>
+    <input type="text" id="testKey" placeholder="Masukkan key untuk test..." />
+    <button class="test-btn" onclick="testKey()">Test Key</button>
+    <div class="result" id="result"></div>
+  </div>
+
+</div>
+
+<script>
+function copyUrl() {
+  navigator.clipboard.writeText(document.getElementById('apiUrl').textContent);
+  event.target.textContent = '✓ Copied!';
+  setTimeout(() => event.target.textContent = '📋 Copy URL', 2000);
+}
+
+async function testKey() {
+  const key = document.getElementById('testKey').value;
+  const result = document.getElementById('result');
+  result.className = 'result';
+  result.textContent = 'Checking...';
+  result.style.display = 'block';
+
+  try {
+    const res = await fetch('/api/validate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key })
+    });
+    const data = await res.json();
+    if (data.valid) {
+      result.className = 'result valid';
+      result.textContent = '✓ Valid! User: ' + data.user;
+    } else {
+      result.className = 'result invalid';
+      result.textContent = '✗ ' + data.message;
+    }
+  } catch(e) {
+    result.className = 'result invalid';
+    result.textContent = '✗ Error: ' + e.message;
+  }
+}
+</script>
+</body>
+</html>
